@@ -1,0 +1,21 @@
+# backend
+target/
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+.sts4-cache/
+application-local.properties
+
+# frontend
+node_modules/
+dist/
+
+# secrets and local files
+.env
+.env.*
+!.env.example
+*.log
+.metadata/
+RemoteSystemsTempFiles/

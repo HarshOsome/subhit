@@ -1,0 +1,800 @@
+/* =====================================================================
+   DASHBOARD v3: orbit of floating cards around a ring + total.
+   Builds on the .dx styles in index.css (palette, buttons, table, tabs).
+   Gold stays in the logo only; everything here is Nox Noir + amethyst.
+   ===================================================================== */
+
+.dx .dz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+  align-items: start;
+}
+
+.dz-tabs {
+  margin-bottom: 8px;
+}
+
+/* ---------- the stage ---------- */
+.dz-stage {
+  position: relative;
+  height: 560px;
+  margin: 0 0 48px;
+  container-type: inline-size;
+}
+
+/* a faint ellipse the cards drift along */
+.dz-orbit {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 72%;
+  height: 80%;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(168, 116, 221, 0.16);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ---------- centre: ring + total ---------- */
+.dz-core {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 270px;
+  height: 270px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+
+.dz-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dz-ring circle {
+  fill: none;
+  stroke-width: 6;
+}
+
+.dz-ring .track {
+  stroke: var(--line);
+}
+
+.dz-core-text {
+  position: relative;
+  max-width: 200px;
+  text-align: center;
+}
+
+.dz-core-text p {
+  margin: 0;
+}
+
+.dz-core-label {
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dz-core-amt {
+  font-size: clamp(2.2rem, 3.4vw, 2.9rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dz-core-sub {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dz-core-count {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+
+.dz-core-text .btn {
+  margin-top: 8px;
+}
+
+/* ---------- floating cards ---------- */
+.dz-slot {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+}
+
+.dz-slot:hover,
+.dz-slot:focus-within {
+  z-index: 3;
+}
+
+/* the global button styles in index.css are gold and neon, so reset them here */
+.dx .dz-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 178px;
+  padding: 14px 16px;
+  font: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: left;
+  text-shadow: none;
+  color: var(--text);
+  background: rgba(24, 20, 31, 0.78);
+  border: 1px solid rgba(168, 116, 221, 0.28);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 26px rgba(126, 73, 179, 0.12);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transform: rotate(var(--r, 0deg));
+  animation: dz-float var(--t, 7s) ease-in-out var(--d, 0s) infinite;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.dx .dz-card:hover:not(:disabled),
+.dx .dz-card:focus-visible {
+  background: rgba(32, 26, 42, 0.9);
+  border-color: rgba(190, 150, 235, 0.7);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 34px rgba(126, 73, 179, 0.32);
+  animation-play-state: paused;
+  outline: none;
+}
+
+@keyframes dz-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-9px) rotate(calc(var(--r, 0deg) * -0.4)); }
+}
+
+.dz-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dz-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e9dcf8;
+  background: rgba(126, 73, 179, 0.3);
+  border-radius: 8px;
+}
+
+.dz-card-name {
+  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dz-card-amt {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dz-card-amt em,
+.dz-detail-amt em {
+  font-style: normal;
+  font-size: 0.8em;
+  color: var(--muted);
+}
+
+.dz-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+
+/* ---------- table rows open the same detail card ---------- */
+.dz-table tbody tr {
+  cursor: pointer;
+}
+
+/* ---------- right rail ---------- */
+.dz-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dz-insights,
+.dz-upcoming {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dz-insights li {
+  padding: 10px 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text);
+  border-top: 1px solid var(--line);
+}
+
+.dz-insights li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.dz-upcoming li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dz-upcoming li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.dz-up-name {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.dz-up-when {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+
+.dz-up-amt {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.dz-footnote {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--faint);
+}
+
+/* ---------- detail card ---------- */
+.dz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 8, 14, 0.55);
+  backdrop-filter: blur(10px);
+  animation: dz-fade 0.2s ease-out;
+}
+
+.dz-detail {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 28px;
+  background: rgba(28, 23, 37, 0.84);
+  border: 1px solid rgba(168, 116, 221, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(126, 73, 179, 0.18);
+  animation: dz-flip 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes dz-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dz-flip {
+  from { opacity: 0; transform: perspective(900px) rotateY(-70deg) scale(0.92); }
+  to { opacity: 1; transform: perspective(900px) rotateY(0) scale(1); }
+}
+
+.dx .dz-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--muted);
+  text-shadow: none;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.dx .dz-close:hover:not(:disabled) {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+.dz-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 28px;
+}
+
+.dz-detail-head h3 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.dz-avatar-lg {
+  width: 44px;
+  height: 44px;
+  font-size: 1.15rem;
+  border-radius: 12px;
+}
+
+.dz-detail-amt {
+  margin: 22px 0 18px;
+  font-size: 2.3rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dz-facts {
+  margin: 0;
+}
+
+.dz-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dz-facts dt {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.dz-facts dd {
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.dz-detail-hint {
+  margin: 14px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--faint);
+}
+
+/* ---------- motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dx .dz-card {
+    animation: none;
+  }
+  .dz-overlay,
+  .dz-detail {
+    animation: none;
+  }
+}
+
+/* ---------- narrow screens: no orbit, cards become a simple grid (real mobile pass comes later) ---------- */
+@media (max-width: 1100px) {
+  .dx .dz-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .dz-stage {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+  }
+
+  .dz-orbit {
+    display: none;
+  }
+
+  .dz-core {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .dz-slot {
+    position: static;
+    translate: none;
+    transform: none;
+  }
+
+  .dx .dz-card {
+    width: 100%;
+    animation: none;
+    transform: none;
+  }
+}
+
+
+/* =====================================================================
+   v3.1: deal-in, shuffle while waiting, placeholder cards, welcome screen
+   ===================================================================== */
+
+/* cards fly in from the left edge of the stage, one after another, left to right */
+@keyframes dz-deal {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--sx, 50) * -1cqw - 60px)) rotate(-14deg) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dz-slot.dz-deal {
+  animation: dz-deal 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 130ms) both;
+}
+
+/* while a scan runs the cards gather toward the ring and spread out again, like a shuffled deck */
+@keyframes dz-shuffle {
+  0%, 100% { transform: none; opacity: 1; }
+  45% {
+    transform: translate(calc((50 - var(--sx, 50)) * 0.55cqw), calc((58 - var(--sy, 30)) * 0.55 * 5.6px))
+      rotate(8deg) scale(0.82);
+    opacity: 0.5;
+  }
+}
+
+.dz-slot.is-shuffling {
+  animation: dz-shuffle 2.6s ease-in-out calc(var(--i, 0) * 160ms) infinite;
+}
+
+/* scan progress: a short arc circling the ring */
+.dz-spinner {
+  animation: dz-spin 1.8s linear infinite;
+}
+
+.dz-spinner circle {
+  stroke: #e9dcf8;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+@keyframes dz-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* placeholder cards */
+.dz-ghost .dz-card {
+  cursor: default;
+  background: rgba(24, 20, 31, 0.5);
+  border-style: dashed;
+}
+
+.dz-avatar-ghost {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.dz-bar {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+  background-size: 200% 100%;
+  animation: dz-shimmer 1.8s linear infinite;
+}
+
+.dz-bar + .dz-bar {
+  margin-top: 12px;
+}
+
+.dz-card .dz-bar + .dz-bar {
+  margin-top: 0;
+}
+
+.dz-bar.w40 { width: 40%; }
+.dz-bar.w60 { width: 60%; }
+.dz-bar.w80 { width: 80%; }
+
+@keyframes dz-shimmer {
+  to { background-position: -200% 0; }
+}
+
+.dz-core-text .dz-core-hint {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* welcome screen (no inbox connected yet) */
+.dz-welcome {
+  padding-top: 8px;
+}
+
+.dz-stage-welcome {
+  max-width: 760px;
+  margin: 0 auto 32px;
+}
+
+.dz-steps {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  counter-reset: step;
+}
+
+.dz-steps li {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  counter-increment: step;
+}
+
+.dz-steps li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: var(--accent-hover);
+}
+
+.dz-steps strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.dz-steps span {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.dz-trust {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--faint);
+}
+
+/* "how to cancel" in the detail card */
+.dz-cancel {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.dz-cancel a.btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.dz-cancel p {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--faint);
+}
+
+@media (max-width: 700px) {
+  .dz-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz-slot.dz-deal,
+  .dz-slot.is-shuffling,
+  .dz-spinner,
+  .dz-bar {
+    animation: none;
+  }
+}
+
+/* inbox that Google no longer lets us read */
+.dx .btn-link.btn-reconnect {
+  color: #e3d0f6;
+}
+
+.dx .btn-link.btn-reconnect:hover:not(:disabled) {
+  color: #fff;
+}
+
+
+/* =====================================================================
+   who is signed in + the one-time intro (asks for a name)
+   ===================================================================== */
+
+.dz-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 10px;
+}
+
+.dz-who-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.dz-who-text strong {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.dz-who-text small {
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+.dz-intro .dx-wrap {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.dz-intro-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 8vh;
+  text-align: center;
+}
+
+/* the ring draws itself, with a faint orbit behind it */
+.dz-intro-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 210px;
+  height: 210px;
+  margin-bottom: 32px;
+}
+
+.dz-intro-orbit {
+  width: 330%;
+  height: 130%;
+  top: 50%;
+  animation: dz-fade 1.2s ease-out 0.4s both;
+}
+
+.dz-draw {
+  stroke: #b78be3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: dz-draw 1.5s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+@keyframes dz-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.dz-intro-word {
+  position: relative;
+  max-width: 150px;
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 300;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  animation: dz-fade 0.8s ease-out 0.9s both;
+}
+
+.dz-intro-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(380px, 100%);
+}
+
+.dz-intro-form h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.dz-intro-sub {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.dx .dz-name-input {
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  box-shadow: none;
+  outline: none;
+}
+
+.dx .dz-name-input::placeholder {
+  color: var(--faint);
+}
+
+.dx .dz-name-input:focus {
+  border-color: #a874dd;
+  box-shadow: 0 0 0 3px rgba(168, 116, 221, 0.22);
+}
+
+.dz-intro-form .btn-primary {
+  min-width: 140px;
+  padding: 11px 22px;
+}
+
+.dz-intro-error {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--bad);
+}
+
+.dz-intro-who {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+
+/* each line of the intro rises in, one after another */
+.dz-rise {
+  animation: dz-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--n, 0) * 130ms + 1000ms) both;
+}
+
+@keyframes dz-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz-draw,
+  .dz-intro-word,
+  .dz-intro-orbit,
+  .dz-rise {
+    animation: none;
+  }
+}
